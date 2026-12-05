@@ -1,0 +1,623 @@
+:root {
+  --bg-carbon: #0E1013;
+  --surface-card: #171A1F;
+  --surface-elevated: #1F242D;
+  --header-surface: #111418;
+  --border-subtle: #262B34;
+  --border-header: #232832;
+  --accent-amber: #E86A17;
+  --accent-amber-hover: #F27A2B;
+  --accent-amber-dim: rgba(232, 106, 23, 0.14);
+  --accent-cafe: #D4A373;
+  --text-primary: #F4F5F7;
+  --text-secondary: #9CA3AF;
+  --success-green: #10B981;
+  --danger-red: #EF4444;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+nav,
+.industrial-card,
+.interactive-tile,
+.slot-card,
+.cafe-card,
+.mobile-nav-tab {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+select {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg-carbon);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-carbon);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Oswald', 'Montserrat', sans-serif;
+}
+
+.font-heading {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Studio Card & Interactive Elements */
+.industrial-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.65);
+  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.cafe-card:hover {
+  border-color: rgba(232, 106, 23, 0.65);
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.78);
+}
+
+.interactive-tile {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.interactive-tile:hover {
+  border-color: rgba(232, 106, 23, 0.75);
+  background-color: #1D2129;
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.78);
+}
+
+.interactive-tile:active {
+  transform: scale(0.95);
+}
+
+.interactive-tile:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+.interactive-tile.is-selected {
+  border-color: var(--accent-amber);
+  background: linear-gradient(135deg, rgba(232, 106, 23, 0.14) 0%, rgba(23, 26, 31, 0.98) 100%);
+  box-shadow: 0 0 0 1px var(--accent-amber), 0 12px 26px -12px rgba(232, 106, 23, 0.42);
+}
+
+.interactive-tile.is-selected:hover {
+  border-color: var(--accent-amber);
+  transform: translate3d(0, -4px, 0);
+}
+
+.interactive-tile.is-selected:active {
+  transform: scale(0.95);
+}
+
+/* Slot Cards */
+.slot-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.slot-card:hover {
+  border-color: rgba(232, 106, 23, 0.75);
+  background-color: #1D2129;
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.78);
+}
+
+.slot-card:active {
+  transform: scale(0.95);
+}
+
+.slot-card.is-selected {
+  background-color: var(--accent-amber);
+  border-color: var(--accent-amber);
+  color: #0E1013;
+  box-shadow: 0 10px 24px -10px rgba(232, 106, 23, 0.48);
+}
+
+.slot-card.is-selected:hover {
+  background-color: var(--accent-amber-hover);
+  border-color: var(--accent-amber-hover);
+  transform: translate3d(0, -4px, 0);
+}
+
+.slot-card.is-selected:active {
+  transform: scale(0.95);
+}
+
+.slot-card.is-selected .slot-badge {
+  background-color: #0E1013;
+  color: var(--accent-amber);
+  border-color: #0E1013;
+}
+
+.slot-card.is-selected .slot-subtext {
+  color: #171A1F;
+}
+
+/* Primary & Secondary Buttons */
+.btn-primary {
+  background-color: var(--accent-amber);
+  color: #0E1013;
+  font-weight: 700;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-amber-hover);
+  box-shadow: 0 8px 20px -8px rgba(232, 106, 23, 0.48);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+.btn-secondary {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid #303744;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-amber);
+  background-color: #262C37;
+}
+
+.btn-secondary:active {
+  transform: scale(0.95);
+}
+
+/* QR Container - crisp white quiet zone so camera scanners read reliably */
+.qr-frame {
+  background-color: #ffffff;
+  padding: 12px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.qr-frame img,
+.qr-frame canvas {
+  display: block;
+  width: 148px !important;
+  height: 148px !important;
+}
+
+/* Subtle Carbon Studio Grid Background */
+.hero-grid-bg {
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(232, 106, 23, 0.11) 0%, transparent 48%),
+    radial-gradient(circle at 18% 82%, rgba(212, 163, 115, 0.06) 0%, transparent 45%),
+    linear-gradient(to right, rgba(244, 245, 247, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 245, 247, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+select option {
+  background-color: #171A1F;
+  color: #F4F5F7;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E1013;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A303B;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-amber);
+}
+
+/* Toast animations */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toastSlideIn 0.22s ease-out forwards;
+}
+
+/* Sticky section scroll offset for fixed header */
+section[id],
+#slot-booking-section {
+  scroll-margin-top: 88px;
+}
+
+/* GPU-Accelerated Scroll Reveal */
+.reveal {
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  will-change: auto;
+}
+
+.reveal-delay-1:not(.is-visible),
+.reveal-delay-1.reveal {
+  transition-delay: 60ms;
+}
+
+.reveal-delay-2:not(.is-visible),
+.reveal-delay-2.reveal {
+  transition-delay: 120ms;
+}
+
+.reveal-delay-3:not(.is-visible),
+.reveal-delay-3.reveal {
+  transition-delay: 180ms;
+}
+
+.reveal-delay-4:not(.is-visible),
+.reveal-delay-4.reveal {
+  transition-delay: 240ms;
+}
+
+.reveal.is-visible:hover {
+  transition-delay: 0ms;
+}
+
+/* Hero Staggered Entrance (GPU transform + opacity only) */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-stagger-1 {
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+}
+
+.hero-stagger-2 {
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.11s both;
+}
+
+.hero-stagger-3 {
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.hero-stagger-4 {
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+.hero-stagger-5 {
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+.hero-stagger-6 {
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+/* Subtle Ambient Live Indicator Pulse (GPU transform + opacity only) */
+.ambient-pulse-dot {
+  position: relative;
+  display: inline-block;
+}
+
+.ambient-pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: inherit;
+  opacity: 0.65;
+  animation: ambientPulseRing 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes ambientPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal:not(.is-visible) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4,
+  .hero-stagger-5,
+  .hero-stagger-6 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ambient-pulse-dot::after {
+    animation: none !important;
+    display: none;
+  }
+
+  .industrial-card,
+  .cafe-card,
+  .interactive-tile,
+  .slot-card,
+  .btn-primary,
+  .btn-secondary {
+    transition: none !important;
+  }
+
+  .cafe-card:hover,
+  .interactive-tile:hover,
+  .interactive-tile:active,
+  .slot-card:hover,
+  .slot-card:active,
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: none !important;
+  }
+
+  .mobile-app-splash,
+  .mobile-bottom-sheet-panel,
+  .mobile-tab-active-screen {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
+   NATIVE MOBILE / APK APP SHELL (max-width: 767.98px)
+   Desktop (>= 768px) remains 100% unchanged.
+   ========================================================================= */
+@keyframes mobileSheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mobileTabEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mobile-app-splash {
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.mobile-app-splash.is-fading {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 767.98px) {
+  html {
+    scroll-behavior: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Hide desktop-only dividers & footer in native mobile screen mode */
+  #hero-section,
+  #pricing-rules-section,
+  .tech-section-divider,
+  #site-footer {
+    display: none !important;
+  }
+
+  /* Default: hide all switchable mobile screens unless active tab matches */
+  #mobile-home-app-screen,
+  #services-section,
+  #mini-cafe-section,
+  #bills-section,
+  #studio-lounge-section,
+  #testimonials-section,
+  #mobile-sticky-book-bar,
+  #mobile-sticky-cafe-bar {
+    display: none !important;
+  }
+
+  /* TAB 1: HOME */
+  body[data-mobile-tab="home"] #mobile-home-app-screen,
+  body[data-mobile-tab="home"] #studio-lounge-section,
+  body[data-mobile-tab="home"] #testimonials-section {
+    display: block !important;
+    animation: mobileTabEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body[data-mobile-tab="home"] #testimonials-section .mobile-screen-feedback {
+    display: none !important;
+  }
+
+  body[data-mobile-tab="home"] #testimonials-section .mobile-screen-reviews {
+    display: block !important;
+  }
+
+  /* TAB 2: BOOK SLOT */
+  body[data-mobile-tab="book"] #services-section {
+    display: block !important;
+    padding-top: 1.25rem !important;
+    padding-bottom: 8.5rem !important;
+    animation: mobileTabEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body[data-mobile-tab="book"] #mobile-sticky-book-bar {
+    display: flex !important;
+  }
+
+  /* TAB 3: MINI-CAFE */
+  body[data-mobile-tab="cafe"] #mini-cafe-section {
+    display: block !important;
+    padding-bottom: 5rem !important;
+    border-bottom: 0 !important;
+    animation: mobileTabEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body[data-mobile-tab="cafe"] #mini-cafe-section > div {
+    padding-top: 1.25rem !important;
+    padding-bottom: 4.5rem !important;
+  }
+
+  body[data-mobile-tab="cafe"] #mobile-sticky-cafe-bar {
+    display: flex !important;
+  }
+
+  /* TAB 4: MY BILLS & FEEDBACK */
+  body[data-mobile-tab="bills"] #bills-section {
+    display: block !important;
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.5rem !important;
+    animation: mobileTabEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body[data-mobile-tab="bills"] #testimonials-section {
+    display: block !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    padding-bottom: 5.5rem !important;
+    animation: mobileTabEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body[data-mobile-tab="bills"] #testimonials-section .mobile-screen-reviews {
+    display: none !important;
+  }
+
+  body[data-mobile-tab="bills"] #testimonials-section .mobile-screen-feedback {
+    display: block !important;
+  }
+
+  /* Compact section spacing on mobile screens */
+  #studio-lounge-section > div,
+  #testimonials-section > div {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  body[data-mobile-tab="home"] #testimonials-section {
+    padding-bottom: 5.5rem !important;
+  }
+
+  /* Transform Login Modal into Slide-Up Android Bottom Sheet on Mobile */
+  #login-page-view {
+    background-color: rgba(0, 0, 0, 0.72) !important;
+    backdrop-filter: blur(6px);
+    overflow: hidden !important;
+  }
+
+  #login-page-view > div {
+    min-height: 100dvh;
+    justify-content: flex-end !important;
+    align-items: stretch !important;
+    padding: 2.5rem 0 0 0 !important;
+    background-image: none !important;
+  }
+
+  #login-page-view .mobile-login-sheet-wrapper {
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: 90dvh;
+    overflow-y: auto;
+    background-color: #171A1F;
+    border-top: 1px solid #262B34;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    padding: 0.75rem 1rem calc(1.5rem + env(safe-area-inset-bottom)) 1rem;
+    box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.85);
+    animation: mobileSheetSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #login-page-view .mobile-login-sheet-card {
+    border: 0 !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    padding: 0.25rem 0.25rem 0.5rem 0.25rem !important;
+  }
+
+  .mobile-bottom-sheet-panel {
+    animation: mobileSheetSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
